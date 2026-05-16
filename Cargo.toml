@@ -1,0 +1,28 @@
+[package]
+name = "learn_wgpu"
+version = "0.1.0"
+edition = "2024"
+
+
+#[lib]
+#crate-type = ["cdylib", "rlib"]
+
+
+[dependencies]
+
+anyhow = "1.0"
+winit = { version = "0.30", features = ["android-native-activity"] }
+env_logger = "0.11"
+log = "0.4"
+wgpu = "29.0"
+pollster = "0.4"
+bytemuck = { version = "1.14", features = ["derive"] }
+web-time = "1.1"
+glam = { version = "0.32", features = ["bytemuck"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4" # Für async/await im Browser
+web-sys = { version = "0.3", features = ["Document", "Window", "Element", "HtmlCanvasElement"] }
+console_log = "1.0"
+console_error_panic_hook = "0.1" # Damit Rust-Panics in der Browser-Konsole landen
